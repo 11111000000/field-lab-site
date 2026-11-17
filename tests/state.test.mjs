@@ -68,6 +68,12 @@ test('неизвестный фильтр показывает весь спис
   assert.equal(filterTasks(state.tasks, 'such-filter').length, 2);
 });
 
+test('новый список начинает с фильтра «все»', () => {
+  const state = createState();
+  assert.equal(state.filter, 'all');
+  assert.equal(filterTasks(state.tasks, state.filter).length, 0);
+});
+
 test('выгрузка читается как JSON со списком задач', () => {
   const state = twoTasks();
   const parsed = JSON.parse(exportTasks(state.tasks));

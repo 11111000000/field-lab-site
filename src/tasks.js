@@ -8,10 +8,11 @@ export const STORAGE_KEY = 'field-lab-site.tasks';
 
 export const FILTERS = ['all', 'open', 'done'];
 
-// Состояние — это список задач и часы. Часы внедряются, чтобы время в
-// задаче не зависело от реальных часов машины.
+// Состояние — это список задач, часы и текущий фильтр. Часы внедряются,
+// чтобы время в задаче не зависело от реальных часов машины, а фильтр
+// начинается с «все», чтобы страница сразу показывала весь список.
 export function createState({ now = () => new Date().toISOString() } = {}) {
-  return { tasks: [], now };
+  return { tasks: [], filter: 'all', now };
 }
 
 export function addTask(state, text) {
@@ -64,6 +65,12 @@ export function loadTasks(storage) {
   }
 }
 
+// Идентификатор не переиспользуется: после удаления задачи новая не должна
+// занять её номер, иначе отметка и удаление бьют не по той задаче.
 function nextId(state) {
-  return `task-${state.tasks.length + 1}`;
+  const highest = state.tasks.reduce((max, task) => {
+    const number = Number(String(task.id ?? '').replace(/^task-/, ''));
+    return Number.isFinite(number) && number > max ? number : max;
+  }, 0);
+  return `task-${highest + 1}`;
 }

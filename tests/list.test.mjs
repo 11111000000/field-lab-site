@@ -82,6 +82,14 @@ test('счётчики пустого списка равны нулю', () => {
   assert.deepEqual(countTasks(createState().tasks), { open: 0, done: 0, total: 0 });
 });
 
+test('идентификатор не переиспользуется после удаления', () => {
+  let state = stateWith('одна', 'две');
+  state = removeTask(state, state.tasks[0].id);
+  state = addTask(state, 'три');
+  const ids = state.tasks.map((task) => task.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
 test('список не меняется на месте', () => {
   const state = stateWith('одна');
   const before = state.tasks;
