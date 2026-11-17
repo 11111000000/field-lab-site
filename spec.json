@@ -1,0 +1,70 @@
+{
+  "schema_version": 5,
+  "goal": {
+    "text": "Мини-приложение «Задачи»: человек добавляет задачи, отмечает их выполненными, фильтрует список, сохраняет его между перезапусками страницы и выгружает в JSON",
+    "scope": [ "src/", "tests/", "index.html", "styles.css", "package.json" ],
+    "by": "az",
+    "at": 1794907947,
+    "reason": "В область цели добавлен package.json: без него node считает файлы src/*.js обычными CommonJS-модулями, и проверки падают на импорте."
+  },
+  "claims": [
+    {
+      "id": "the-task-list-adds-and-completes-tasks",
+      "text": "Список задач принимает новую задачу, переключает выполнение, удаляет задачу и считает открытые, выполненные и все",
+      "scope": [
+        "src/", "tests/list.test.mjs", "tests/controls/break-add-task.sh"
+      ],
+      "source": null,
+      "kind": "acceptance",
+      "phase": "pre-merge",
+      "owner": "az",
+      "review_on": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "node --test tests/list.test.mjs" }
+      ],
+      "falsifier": "Добавление не кладёт задачу в список, отметка не переключает выполнение, удаление не убирает задачу, счётчики считают неверно или список меняется на месте",
+      "register": "fact",
+      "control": "sh tests/controls/break-add-task.sh",
+      "waiver": null
+    },
+    {
+      "id": "the-filter-export-and-storage-follow-the-state",
+      "text": "Фильтр показывает открытые и выполненные задачи по фильтру, выгрузка читается как JSON, а список переживает перезапуск страницы и не роняется на испорченном хранилище",
+      "scope": [
+        "src/", "tests/state.test.mjs", "tests/controls/break-filter.sh"
+      ],
+      "source": null,
+      "kind": "acceptance",
+      "phase": "pre-merge",
+      "owner": "az",
+      "review_on": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "node --test tests/state.test.mjs" }
+      ],
+      "falsifier": "Фильтр «открытые» или «выполненные» показывает не то, что просят, сохранённый список не читается обратно, испорченное хранилище роняет страницу или выгрузка не читается как JSON",
+      "register": "fact",
+      "control": "sh tests/controls/break-filter.sh",
+      "waiver": null
+    },
+    {
+      "id": "the-page-offers-the-controls-and-is-served",
+      "text": "Страница отдаётся сервером как HTML, в ней есть поле ввода, форма, список, все три фильтра, кнопка выгрузки, подключённый модуль скрипта и стили",
+      "scope": [
+        "index.html", "src/app.js", "styles.css", "tests/page.test.mjs",
+        "package.json", "tests/controls/break-export.sh"
+      ],
+      "source": null,
+      "kind": "acceptance",
+      "phase": "pre-merge",
+      "owner": "az",
+      "review_on": [],
+      "requirements": [
+        { "kind": "verifier", "spec": "node --test tests/page.test.mjs" }
+      ],
+      "falsifier": "Страница не отдаётся по HTTP, в разметке нет поля ввода, формы, списка, одного из фильтров, кнопки выгрузки или подключения скрипта, либо сервер не отдаёт модуль логики и стили",
+      "register": "fact",
+      "control": "sh tests/controls/break-export.sh",
+      "waiver": null
+    }
+  ]
+}
