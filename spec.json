@@ -1,5 +1,5 @@
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "goal": {
     "text": "Мини-приложение «Задачи»: человек добавляет задачи, отмечает их выполненными, фильтрует список, сохраняет его между перезапусками страницы и выгружает в JSON",
     "scope": [ "src/", "tests/", "index.html", "styles.css", "package.json" ],
@@ -15,10 +15,7 @@
         "src/", "tests/list.test.mjs", "tests/controls/break-add-task.sh"
       ],
       "source": null,
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         { "kind": "verifier", "spec": "node --test tests/list.test.mjs" }
       ],
@@ -34,10 +31,7 @@
         "src/", "tests/state.test.mjs", "tests/controls/break-filter.sh"
       ],
       "source": null,
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         { "kind": "verifier", "spec": "node --test tests/state.test.mjs" }
       ],
@@ -54,10 +48,7 @@
         "package.json", "tests/controls/break-export.sh"
       ],
       "source": null,
-      "kind": "acceptance",
-      "phase": "pre-merge",
       "owner": "az",
-      "review_on": [],
       "requirements": [
         { "kind": "verifier", "spec": "node --test tests/page.test.mjs" }
       ],
