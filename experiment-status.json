@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "comparison_id": "2026-12-03-protocol-vs-checklist-repeat",
-  "generated_at": "2026-12-05T09:58:01Z",
+  "generated_at": "2026-12-05T09:58:37Z",
   "source": {
-    "lab_sha": "9b811e510bb6174546282401bbd16c76b2909e6b",
+    "lab_sha": "a7bdb6d0e6396eaead1d4e93dc6fb766111b8654",
     "ledger_sha256": "61c18665447ddcd7d86a3c12fa2e9a28119c71d0a8d03dfb53ba3e708fc717c2"
   },
   "experiment": {
